@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Class 6 French Quiz – By Samarth Saxena</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      background: linear-gradient(135deg, #e0f7fa, #f8f9fa);
+      color: #2c3e50;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    }
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    header h1 {
+      font-size: 2.4rem;
+      color: #1a237e;
+      margin-bottom: 10px;
+    }
+    header p {
+      font-size: 1.1rem;
+      color: #546e7a;
+    }
+    .hidden { display: none; }
+    label {
+      display: block;
+      margin: 15px 0 8px;
+      font-weight: 600;
+      color: #37474f;
+    }
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #bdbdbd;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    button {
+      background: #2196f3;
+      color: white;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 18px;
+      margin-top: 10px;
+      width: 100%;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #1976d2;
+    }
+    .question {
+      background: #f5f9ff;
+      padding: 18px;
+      margin: 20px 0;
+      border-radius: 10px;
+      border-left: 4px solid #2196f3;
+    }
+    .options label {
+      display: flex;
+      align-items: center;
+      margin: 10px 0;
+      font-weight: normal;
+      cursor: pointer;
+    }
+    .options input {
+      width: auto;
+      margin-right: 10px;
+    }
+    .results-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    .results-table th,
+    .results-table td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    .results-table th {
+      background: #e3f2fd;
+      color: #0d47a1;
+    }
+    .correct { color: #2e7d32; }
+    .incorrect { color: #c62828; }
+    .history-panel {
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 2px dashed #bbdefb;
+    }
+    .history-panel h3 {
+      color: #0288d1;
+      margin-bottom: 15px;
+    }
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      color: #78909c;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HOME PAGE -->
+    <div id="home">
+      <header>
+        <h1>🇫🇷 French Language Quiz</h1>
+        <p>For Class 6 Students – Test your knowledge of basic French vocabulary & phrases!</p>
+      </header>
+      <p>Welcome! This interactive quiz will help you practice French in a fun and effective way.</p>
+      <p><strong>Instructions:</strong> Enter your details below and answer all 40 questions. After submitting, you’ll see your score, correct answers, and your personal quiz history.</p>
+      
+      <form id="studentForm">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="e.g., Riya Mehta" required />
+
+        <label for="class">Class</label>
+        <select id="class" required>
+          <option value="">-- Select Class --</option>
+          <option value="6">6</option>
+        </select>
+
+        <label for="section">Section</label>
+        <input type="text" id="section" placeholder="e.g., A, B, or C" maxlength="2" required />
+
+        <button type="submit">Start Quiz</button>
+      </form>
+    </div>
+
+    <!-- QUIZ PAGE -->
+    <div id="quiz" class="hidden">
+      <header>
+        <h1>French Quiz – Question 1 to 40</h1>
+        <p>Answer all questions. Choose the best option for each.</p>
+      </header>
+      <div id="quizContainer"></div>
+      <button id="submitBtn">Submit Answers</button>
+    </div>
+
+    <!-- RESULTS PAGE -->
+    <div id="results" class="hidden">
+      <header>
+        <h1>Quiz Results</h1>
+        <p>Great job! Here’s your performance summary.</p>
+      </header>
+
+      <p><strong>Student:</strong> <span id="showName"></span></p>
+      <p><strong>Class:</strong> <span id="showClass"></span></p>
+      <p><strong>Section:</strong> <span id="showSection"></span></p>
+      <p><strong>Score:</strong> <span id="showScore"></span></p>
+
+      <h3>Review Your Answers</h3>
+      <table class="results-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Question</th>
+            <th>Your Answer</th>
+            <th>Correct Answer</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="answersTable"></tbody>
+      </table>
+
+      <!-- HISTORY COLUMN -->
+      <div class="history-panel">
+        <h3>Quiz History for This Student</h3>
+        <table class="results-table" id="historyTable">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Score</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <p id="noHistory" style="display: none; color: #9e9e9e;">No past attempts found.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Designed for Class 6 French Students • All quiz data stored locally in your browser
+  </footer>
+
+  <script>
+    // ==========================
+    // 40 FRENCH QUESTIONS (Class 6 Level)
+    // ==========================
+    const questions = [
+      { q: "Bonjour means:", a: ["Goodbye", "Hello", "Thank you", "Please"], correct: 1 },
+      { q: "Au revoir means:", a: ["Hello", "Good night", "Goodbye", "Good morning"], correct: 2 },
+      { q: "Merci means:", a: ["Sorry", "Thank you", "Yes", "No"], correct: 1 },
+      { q: "S'il vous plaît means:", a: ["Thank you", "Excuse me", "Please", "You're welcome"], correct: 2 },
+      { q: "Oui means:", a: ["No", "Maybe", "Yes", "Hello"], correct: 2 },
+      { q: "Non means:", a: ["Yes", "No", "Good", "Bad"], correct: 1 },
+      { q: "Comment t'appelles-tu?", a: ["How are you?", "What is your name?", "Where are you?", "How old are you?"], correct: 1 },
+      { q: "Je m'appelle means:", a: ["My name is", "I am fine", "I live in", "I like"], correct: 0 },
+      { q: "Ça va?", a: ["What's this?", "How are you?", "Where is it?", "Who is that?"], correct: 1 },
+      { q: "Je vais bien means:", a: ["I am hungry", "I am fine", "I am tired", "I am happy"], correct: 1 },
+      { q: "Le chat means:", a: ["The dog", "The bird", "The cat", "The fish"], correct: 2 },
+      { q: "Le chien means:", a: ["The horse", "The cat", "The dog", "The cow"], correct: 2 },
+      { q: "La maison means:", a: ["The house", "The school", "The car", "The tree"], correct: 0 },
+      { q: "L'école means:", a: ["The park", "The school", "The shop", "The home"], correct: 1 },
+      { q: "Le livre means:", a: ["The pen", "The book", "The bag", "The desk"], correct: 1 },
+      { q: "Le stylo means:", a: ["The pencil", "The ruler", "The eraser", "The pen"], correct: 3 },
+      { q: "La pomme means:", a: ["The banana", "The orange", "The apple", "The grape"], correct: 2 },
+      { q: "Le lait means:", a: ["Water", "Juice", "Milk", "Tea"], correct: 2 },
+      { q: "Je t'aime means:", a: ["I like you", "I love you", "I miss you", "I need you"], correct: 1 },
+      { q: "Bonsoir means:", a: ["Good morning", "Good afternoon", "Good evening", "Good night"], correct: 2 },
+      { q: "Bonne nuit means:", a: ["Good evening", "Good night", "Goodbye", "Good luck"], correct: 1 },
+      { q: "Combien d'années as-tu?", a: ["How are you?", "What is your name?", "How old are you?", "Where do you live?"], correct: 2 },
+      { q: "J'ai douze ans means:", a: ["I am 10 years old", "I am 11 years old", "I am 12 years old", "I am 13 years old"], correct: 2 },
+      { q: "Le frère means:", a: ["The sister", "The father", "The brother", "The mother"], correct: 2 },
+      { q: "La sœur means:", a: ["The brother", "The sister", "The cousin", "The friend"], correct: 1 },
+      { q: "Le père means:", a: ["The father", "The mother", "The uncle", "The son"], correct: 0 },
+      { q: "La mère means:", a: ["The aunt", "The mother", "The grandmother", "The daughter"], correct: 1 },
+      { q: "Le garçon means:", a: ["The girl", "The boy", "The man", "The child"], correct: 1 },
+      { q: "La fille means:", a: ["The woman", "The baby", "The girl", "The teacher"], correct: 2 },
+      { q: "Le crayon means:", a: ["The pen", "The pencil", "The marker", "The notebook"], correct: 1 },
+      { q: "La chaise means:", a: ["The table", "The chair", "The door", "The window"], correct: 1 },
+      { q: "La porte means:", a: ["The wall", "The roof", "The door", "The floor"], correct: 2 },
+      { q: "Le jardin means:", a: ["The garden", "The park", "The forest", "The field"], correct: 0 },
+      { q: "Le soleil means:", a: ["The moon", "The star", "The sun", "The cloud"], correct: 2 },
+      { q: "La lune means:", a: ["The sun", "The planet", "The sky", "The moon"], correct: 3 },
+      { q: "Le pain means:", a: ["The cheese", "The butter", "The bread", "The egg"], correct: 2 },
+      { q: "Le fromage means:", a: ["The milk", "The cheese", "The yogurt", "The meat"], correct: 1 },
+      { q: "L'eau means:", a: ["Juice", "Wine", "Milk", "Water"], correct: 3 },
+      { q: "Le matin means:", a: ["The night", "The morning", "The evening", "The afternoon"], correct: 1 },
+      { q: "Le soir means:", a: ["The morning", "The afternoon", "The evening", "The night"], correct: 2 }
+    ];
+
+    // ==========================
+    // DOM ELEMENTS
+    // ==========================
+    const home = document.getElementById('home');
+    const quiz = document.getElementById('quiz');
+    const results = document.getElementById('results');
+    const studentForm = document.getElementById('studentForm');
+    const quizContainer = document.getElementById('quizContainer');
+    const submitBtn = document.getElementById('submitBtn');
+
+    let student = {};
+    let shuffledQuestions = [];
+
+    // ==========================
+    // HELPERS
+    // ==========================
+    function shuffle(arr) {
+      return [...arr].sort(() => Math.random() - 0.5);
+    }
+
+    // ==========================
+    // START QUIZ
+    // ==========================
+    studentForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      student = {
+        name: document.getElementById('name').value.trim(),
+        class: document.getElementById('class').value,
+        section: document.getElementById('section').value.trim().toUpperCase()
+      };
+
+      shuffledQuestions = shuffle(questions).slice(0, 40); // Ensure 40 unique
+      renderQuiz();
+      home.classList.add('hidden');
+      quiz.classList.remove('hidden');
+    });
+
+    function renderQuiz() {
+      quizContainer.innerHTML = '';
+      shuffledQuestions.forEach((q, i) => {
+        const options = shuffle([...q.a]);
+        const correctIndex = options.indexOf(q.a[q.correct]);
+
+        let qHTML = `<div class="question"><strong>Q${i + 1}: ${q.q}</strong><div class="options">`;
+        options.forEach((opt, idx) => {
+          qHTML += `
+            <label>
+              <input type="radio" name="q${i}" value="${idx}" required>
+              ${opt}
+            </label>
+          `;
+        });
+        qHTML += `<input type="hidden" id="corr-${i}" value="${correctIndex}">`;
+        qHTML += `</div></div>`;
+        quizContainer.innerHTML += qHTML;
+      });
+    }
+
+    // ==========================
+    // SUBMIT & SHOW RESULTS
+    // ==========================
+    submitBtn.addEventListener('click', () => {
+      let score = 0;
+      const answers = [];
+
+      shuffledQuestions.forEach((q, i) => {
+        const selectedEl = document.querySelector(`input[name="q${i}"]:checked`);
+        const correctIndex = parseInt(document.getElementById(`corr-${i}`).value);
+        const selectedIdx = selectedEl ? parseInt(selectedEl.value) : -1;
+        const isCorrect = selectedIdx === correctIndex;
+        if (isCorrect) score++;
+
+        // Reconstruct actual selected answer text
+        const options = shuffle([...q.a]);
+        const selectedText = selectedEl ? options[selectedIdx] : "[Not answered]";
+        answers.push({
+          question: q.q,
+          yourAnswer: selectedText,
+          correctAnswer: q.a[q.correct],
+          isCorrect
+        });
+      });
+
+      const resultData = {
+        student,
+        score,
+        total: 40,
+        answers,
+        date: new Date().toISOString()
+      };
+
+      // Save to history (grouped by student name+class+section)
+      const historyKey = `${student.name}-${student.class}-${student.section}`;
+      let allHistory = JSON.parse(localStorage.getItem('quizHistory') || '{}');
+      if (!allHistory[historyKey]) allHistory[historyKey] = [];
+      allHistory[historyKey].push({
+        date: resultData.date,
+        score: resultData.score,
+        total: resultData.total
+      });
+      localStorage.setItem('quizHistory', JSON.stringify(allHistory));
+
+      showResults(resultData, allHistory[historyKey]);
+    });
+
+    function showResults(data, history) {
+      document.getElementById('showName').textContent = data.student.name;
+      document.getElementById('showClass').textContent = data.student.class;
+      document.getElementById('showSection').textContent = data.student.section;
+      document.getElementById('showScore').textContent = `${data.score} / ${data.total}`;
+
+      const tbody = document.getElementById('answersTable');
+      tbody.innerHTML = data.answers.map((ans, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td>${ans.question}</td>
+          <td>${ans.yourAnswer}</td>
+          <td>${ans.correctAnswer}</td>
+          <td class="${ans.isCorrect ? 'correct' : 'incorrect'}">${ans.isCorrect ? '✔' : '✘'}</td>
+        </tr>
+      `).join('');
+
+      // Render history
+      const histTbody = document.querySelector('#historyTable tbody');
+      const noHist = document.getElementById('noHistory');
+      if (history && history.length > 0) {
+        histTbody.innerHTML = history.map(h => `
+          <tr>
+            <td>${new Date(h.date).toLocaleDateString()}</td>
+            <td>${h.score}</td>
+            <td>${h.total}</td>
+          </tr>
+        `).join('');
+        noHist.style.display = 'none';
+      } else {
+        histTbody.innerHTML = '';
+        noHist.style.display = 'block';
+      }
+
+      quiz.classList.add('hidden');
+      results.classList.remove('hidden');
+    }
+
+    // ==========================
+    // HOW THIS WEBSITE WORKS (For Explanation)
+    // ==========================
+    /*
+      ➤ Built as a single HTML file – no external files needed.
+      ➤ Uses HTML, CSS, and JavaScript only.
+      ➤ Student data is never sent to a server – stored only in the user's browser (localStorage).
+      ➤ Quiz questions are shuffled to avoid repetition in one session.
+      ➤ History is saved per student (using name+class+section as key).
+      ➤ Fully responsive and works on phones, tablets, and computers.
+      ➤ Impressively designed with a clean blue theme, clear layout, and professional look.
+    */
+  </script>
+</body>
+</html>
